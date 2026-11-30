@@ -396,7 +396,7 @@ export class AuthManager {
       logger.debug('API key auth response', {
         status: response.status,
         statusText: response.statusText,
-        hasData: !!response.data as boolean,
+        hasData: !!response.data,
       });
 
       if (response.status === 200) {

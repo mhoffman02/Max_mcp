@@ -405,7 +405,7 @@ export function createWorkOrderTools(operations: WorkOrderOperations) {
         });
         const validated = laborTransactionSchema.parse(args);
         const { wonum, siteid, ...laborData } = validated;
-        const response = await operations.addLabor(wonum, siteid, laborData as any);
+        const response = await operations.addLabor(wonum, siteid, laborData);
         return response;
       },
     },
@@ -495,7 +495,7 @@ export function createWorkOrderTools(operations: WorkOrderOperations) {
         });
         const validated = materialTransactionSchema.parse(args);
         const { wonum, siteid, ...materialData } = validated;
-        const response = await operations.addMaterial(wonum, siteid, materialData as any);
+        const response = await operations.addMaterial(wonum, siteid, materialData);
         return response;
       },
     },
@@ -565,7 +565,7 @@ export function createWorkOrderTools(operations: WorkOrderOperations) {
         logger.info('Executing maximo_add_service', { wonum: args.wonum, siteid: args.siteid });
         const validated = serviceEntrySchema.parse(args);
         const { wonum, siteid, ...serviceData } = validated;
-        const response = await operations.addService(wonum, siteid, serviceData as any);
+        const response = await operations.addService(wonum, siteid, serviceData);
         return response;
       },
     },
@@ -623,7 +623,7 @@ export function createWorkOrderTools(operations: WorkOrderOperations) {
         logger.info('Executing maximo_add_worklog', { wonum: args.wonum, siteid: args.siteid });
         const validated = workLogSchema.parse(args);
         const { wonum, siteid, ...worklogData } = validated;
-        const response = await operations.addWorkLog(wonum, siteid, worklogData as any);
+        const response = await operations.addWorkLog(wonum, siteid, worklogData);
         return response;
       },
     },
@@ -680,7 +680,7 @@ export function createWorkOrderTools(operations: WorkOrderOperations) {
         logger.info('Executing maximo_assign_workorder', { wonum: args.wonum, siteid: args.siteid });
         const validated = assignmentSchema.parse(args);
         const { wonum, siteid, ...assignmentData } = validated;
-        const response = await operations.assign(wonum, siteid, assignmentData as any);
+        const response = await operations.assign(wonum, siteid, assignmentData);
         return response;
       },
     },
@@ -853,7 +853,7 @@ export function createWorkOrderTools(operations: WorkOrderOperations) {
         });
         const validated = taskSchema.parse(args);
         const { wonum, siteid, ...taskData } = validated;
-        const response = await operations.addTask(wonum, siteid, taskData as any);
+        const response = await operations.addTask(wonum, siteid, taskData);
         return response;
       },
     },

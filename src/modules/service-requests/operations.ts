@@ -324,7 +324,7 @@ export class ServiceRequestOperations {
             error: getResponse.error,
             errorCode: getResponse.errorCode,
           },
-        } as ApiResponse<WorkOrderConversionResult>;
+        };
       }
 
       const serviceRequest = getResponse.data;
@@ -373,7 +373,7 @@ export class ServiceRequestOperations {
             error: woResponse.error || 'Failed to create work order',
             errorCode: woResponse.errorCode,
           },
-        } as ApiResponse<WorkOrderConversionResult>;
+        };
       }
 
       const workOrder = woResponse.data;

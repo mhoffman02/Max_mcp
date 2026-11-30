@@ -58,7 +58,7 @@ export class IntegrationOperations {
         return {
           ...response,
           data: (response.data as any).member[0],
-        } as ApiResponse<MaxObject>;
+        };
       }
 
       return {
@@ -93,9 +93,9 @@ export class IntegrationOperations {
       if (validated.where) {
         conditions.push(validated.where);
       } else {
-        if (validated.objectname) conditions.push(`objectname="${validated.objectname}"`);
-        if (validated.module) conditions.push(`module="${validated.module}"`);
-        if (validated.persistent !== undefined) conditions.push(`persistent=${validated.persistent ? 1 : 0}`);
+        if (validated.objectname) {conditions.push(`objectname="${validated.objectname}"`);}
+        if (validated.module) {conditions.push(`module="${validated.module}"`);}
+        if (validated.persistent !== undefined) {conditions.push(`persistent=${validated.persistent ? 1 : 0}`);}
       }
 
       if (conditions.length > 0) {
@@ -145,8 +145,8 @@ export class IntegrationOperations {
       if (validated.where) {
         conditions.push(validated.where);
       } else {
-        if (validated.varname) conditions.push(`varname="${validated.varname}"`);
-        if (validated.vartype) conditions.push(`vartype="${validated.vartype}"`);
+        if (validated.varname) {conditions.push(`varname="${validated.varname}"`);}
+        if (validated.vartype) {conditions.push(`vartype="${validated.vartype}"`);}
       }
 
       if (conditions.length > 0) {
@@ -216,8 +216,8 @@ export class IntegrationOperations {
         'lean': 1,
       };
 
-      if (validated.where) params['oslc.where'] = validated.where;
-      if (validated.orderBy) params['oslc.orderBy'] = validated.orderBy;
+      if (validated.where) {params['oslc.where'] = validated.where;}
+      if (validated.orderBy) {params['oslc.orderBy'] = validated.orderBy;}
 
       const response = await this.client.get<{ member: MeasureUnit[] }>(
         API_ENDPOINTS.MEASURE_UNITS,

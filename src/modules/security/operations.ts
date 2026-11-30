@@ -82,7 +82,7 @@ export class SecurityOperations {
         return {
           ...response,
           data: (response.data as any).member[0],
-        } as ApiResponse<SecurityGroup>;
+        };
       }
 
       return {
@@ -123,10 +123,10 @@ export class SecurityOperations {
       if (validated.where) {
         conditions.push(validated.where);
       } else {
-        if (validated.groupname) conditions.push(`groupname="${validated.groupname}"`);
-        if (validated.active !== undefined) conditions.push(`active=${validated.active ? 1 : 0}`);
-        if (validated.siteid) conditions.push(`siteid="${validated.siteid}"`);
-        if (validated.orgid) conditions.push(`orgid="${validated.orgid}"`);
+        if (validated.groupname) {conditions.push(`groupname="${validated.groupname}"`);}
+        if (validated.active !== undefined) {conditions.push(`active=${validated.active ? 1 : 0}`);}
+        if (validated.siteid) {conditions.push(`siteid="${validated.siteid}"`);}
+        if (validated.orgid) {conditions.push(`orgid="${validated.orgid}"`);}
       }
 
       if (conditions.length > 0) {
@@ -246,7 +246,7 @@ export class SecurityOperations {
         params
       );
 
-      const group = (response.data as any)?.member?.[0];
+      const group = (response.data)?.member?.[0];
       const users: GroupUser[] = group?.groupuser || [];
 
       return {

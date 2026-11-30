@@ -67,6 +67,7 @@ import { createSetupTools } from './modules/setup/index.js';
 import { createIntegrationTools } from './modules/integration/index.js';
 
 import { createLogger } from './utils/logger.js';
+import { normalizeToolArgs } from './core/tool-args.js';
 
 // Load environment variables
 dotenv.config();
@@ -300,7 +301,7 @@ class MaximoMCPServer {
       }
 
       try {
-        const result = await handler(args);
+        const result = await handler(normalizeToolArgs(name, args));
         return {
           content: [
             {

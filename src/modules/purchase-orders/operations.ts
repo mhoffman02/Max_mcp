@@ -486,11 +486,11 @@ export class PurchaseOrderOperations {
         orderqty: validated.orderqty,
       };
 
-      if (validated.itemnum) linePayload['itemnum'] = validated.itemnum;
-      if (validated.unitcost !== undefined) linePayload['unitcost'] = validated.unitcost;
-      if (validated.orderunit) linePayload['orderunit'] = validated.orderunit;
-      if (validated.storeloc) linePayload['storeloc'] = validated.storeloc;
-      if (validated.gldebitacct) linePayload['gldebitacct'] = validated.gldebitacct;
+      if (validated.itemnum) {linePayload['itemnum'] = validated.itemnum;}
+      if (validated.unitcost !== undefined) {linePayload['unitcost'] = validated.unitcost;}
+      if (validated.orderunit) {linePayload['orderunit'] = validated.orderunit;}
+      if (validated.storeloc) {linePayload['storeloc'] = validated.storeloc;}
+      if (validated.gldebitacct) {linePayload['gldebitacct'] = validated.gldebitacct;}
 
       // POST to the POLINE child collection
       const polineUrl = `${href}/POLINE`;
@@ -610,12 +610,12 @@ export class PurchaseOrderOperations {
       // Build update payload (exclude identifier fields)
       const updatePayload: Record<string, any> = {};
 
-      if (validated.orderqty !== undefined) updatePayload['orderqty'] = validated.orderqty;
-      if (validated.unitcost !== undefined) updatePayload['unitcost'] = validated.unitcost;
-      if (validated.description) updatePayload['description'] = validated.description;
-      if (validated.orderunit) updatePayload['orderunit'] = validated.orderunit;
-      if (validated.storeloc) updatePayload['storeloc'] = validated.storeloc;
-      if (validated.gldebitacct) updatePayload['gldebitacct'] = validated.gldebitacct;
+      if (validated.orderqty !== undefined) {updatePayload['orderqty'] = validated.orderqty;}
+      if (validated.unitcost !== undefined) {updatePayload['unitcost'] = validated.unitcost;}
+      if (validated.description) {updatePayload['description'] = validated.description;}
+      if (validated.orderunit) {updatePayload['orderunit'] = validated.orderunit;}
+      if (validated.storeloc) {updatePayload['storeloc'] = validated.storeloc;}
+      if (validated.gldebitacct) {updatePayload['gldebitacct'] = validated.gldebitacct;}
 
       // PATCH the specific line item in the POLINE collection
       const polineUrl = `${href}/POLINE/${validated.polinenum}`;

@@ -295,13 +295,13 @@ export class BulkOperations {
               break;
             case 'update':
               response = await this.client.patch(
-                `/maximo/api/os/${operation.objectStructure}/${(operation.data as any).id}`,
+                `/maximo/api/os/${operation.objectStructure}/${(operation.data).id}`,
                 operation.data
               );
               break;
             case 'delete':
               response = await this.client.delete(
-                `/maximo/api/os/${operation.objectStructure}/${(operation.data as any).id}`
+                `/maximo/api/os/${operation.objectStructure}/${(operation.data).id}`
               );
               break;
           }

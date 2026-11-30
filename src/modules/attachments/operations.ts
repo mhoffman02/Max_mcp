@@ -128,7 +128,7 @@ export class AttachmentOperations {
       // Download the actual file
       const response = await this.client.get<Blob>(detailsResponse.data.url, {
         responseType: 'blob',
-      } as any);
+      });
 
       if (response.success) {
         logger.info('Attachment downloaded successfully', { doclinksid });
