@@ -45,12 +45,12 @@ export class QuerySearchOperations {
       const validated = oslcQuerySchema.parse(data);
 
       const params: any = {};
-      if (validated.select) params['oslc.select'] = validated.select;
-      if (validated.where) params['oslc.where'] = validated.where;
-      if (validated.orderBy) params['oslc.orderBy'] = validated.orderBy;
-      if (validated.pageSize) params['oslc.pageSize'] = validated.pageSize;
-      if (validated.pageNum) params['oslc.pageNum'] = validated.pageNum;
-      if (validated.searchTerms) params['oslc.searchTerms'] = validated.searchTerms;
+      if (validated.select) {params['oslc.select'] = validated.select;}
+      if (validated.where) {params['oslc.where'] = validated.where;}
+      if (validated.orderBy) {params['oslc.orderBy'] = validated.orderBy;}
+      if (validated.pageSize) {params['oslc.pageSize'] = validated.pageSize;}
+      if (validated.pageNum) {params['oslc.pageNum'] = validated.pageNum;}
+      if (validated.searchTerms) {params['oslc.searchTerms'] = validated.searchTerms;}
 
       const response = await this.client.get<QueryResult>(
         `/maximo/api/os/${validated.objectStructure}`,
@@ -121,8 +121,8 @@ export class QuerySearchOperations {
         Object.assign(params, validated.parameters);
       }
 
-      if (validated.pageSize) params['oslc.pageSize'] = validated.pageSize;
-      if (validated.pageNum) params['oslc.pageNum'] = validated.pageNum;
+      if (validated.pageSize) {params['oslc.pageSize'] = validated.pageSize;}
+      if (validated.pageNum) {params['oslc.pageNum'] = validated.pageNum;}
 
       const response = await this.client.get<QueryResult>(
         `/maximo/api/os/query`,

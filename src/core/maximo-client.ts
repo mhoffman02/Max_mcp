@@ -180,7 +180,7 @@ export class MaximoClient {
       return this.responseFormatter.formatSuccess(
         extractedData,
         response.status,
-        response.headers as Record<string, unknown>,
+        response.headers,
         requestId,
         duration
       );

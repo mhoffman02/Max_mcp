@@ -375,7 +375,7 @@ export function createJobPlanTools(operations: JobPlanOperations) {
         });
         const validated = jobPlanTaskSchema.parse(args);
         const { jpnum, siteid, ...taskData } = validated;
-        const response = await operations.addTask(jpnum, siteid, taskData as any);
+        const response = await operations.addTask(jpnum, siteid, taskData);
         return response;
       },
     },
@@ -467,7 +467,7 @@ export function createJobPlanTools(operations: JobPlanOperations) {
         });
         const validated = jobPlanLaborSchema.parse(args);
         const { jpnum, siteid, ...laborData } = validated;
-        const response = await operations.addLabor(jpnum, siteid, laborData as any);
+        const response = await operations.addLabor(jpnum, siteid, laborData);
         return response;
       },
     },
@@ -534,7 +534,7 @@ export function createJobPlanTools(operations: JobPlanOperations) {
         });
         const validated = jobPlanMaterialSchema.parse(args);
         const { jpnum, siteid, ...materialData } = validated;
-        const response = await operations.addMaterial(jpnum, siteid, materialData as any);
+        const response = await operations.addMaterial(jpnum, siteid, materialData);
         return response;
       },
     },
@@ -587,7 +587,7 @@ export function createJobPlanTools(operations: JobPlanOperations) {
         });
         const validated = jobPlanServiceSchema.parse(args);
         const { jpnum, siteid, ...serviceData } = validated;
-        const response = await operations.addService(jpnum, siteid, serviceData as any);
+        const response = await operations.addService(jpnum, siteid, serviceData);
         return response;
       },
     },

@@ -117,7 +117,7 @@ export class SchedulerOperations {
 
         // If craft filter is provided, we need to post-filter
         // since craft is on labor/person, not directly on work order
-        let entries: WorkScheduleEntry[] = members.map((wo: any) => ({
+        const entries: WorkScheduleEntry[] = members.map((wo: any) => ({
           wonum: wo.wonum,
           description: wo.description || '',
           schedstart: wo.schedstart,

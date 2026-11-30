@@ -83,7 +83,7 @@ export class AdminOperations {
         return {
           ...response,
           data: (response.data as any).member[0],
-        } as ApiResponse<AutomationScript>;
+        };
       }
 
       return {
@@ -147,10 +147,10 @@ export class AdminOperations {
       if (validated.where) {
         conditions.push(validated.where);
       } else {
-        if (validated.autoscript) conditions.push(`autoscript="${validated.autoscript}"`);
-        if (validated.scriptlanguage) conditions.push(`scriptlanguage="${validated.scriptlanguage}"`);
-        if (validated.active !== undefined) conditions.push(`active=${validated.active ? 1 : 0}`);
-        if (validated.status) conditions.push(`status="${validated.status}"`);
+        if (validated.autoscript) {conditions.push(`autoscript="${validated.autoscript}"`);}
+        if (validated.scriptlanguage) {conditions.push(`scriptlanguage="${validated.scriptlanguage}"`);}
+        if (validated.active !== undefined) {conditions.push(`active=${validated.active ? 1 : 0}`);}
+        if (validated.status) {conditions.push(`status="${validated.status}"`);}
       }
 
       if (conditions.length > 0) {
@@ -250,8 +250,8 @@ export class AdminOperations {
             'oslc.pageSize': searchParams.pageSize || DEFAULT_PAGE_SIZE,
             'lean': 1,
           };
-          if (searchParams.where) params['oslc.where'] = searchParams.where;
-          if (searchParams.orderBy) params['oslc.orderBy'] = searchParams.orderBy;
+          if (searchParams.where) {params['oslc.where'] = searchParams.where;}
+          if (searchParams.orderBy) {params['oslc.orderBy'] = searchParams.orderBy;}
 
           return await this.client.get(API_ENDPOINTS.CRON_TASKS, params);
         }
@@ -303,8 +303,8 @@ export class AdminOperations {
             'oslc.pageSize': searchParams.pageSize || DEFAULT_PAGE_SIZE,
             'lean': 1,
           };
-          if (searchParams.where) params['oslc.where'] = searchParams.where;
-          if (searchParams.orderBy) params['oslc.orderBy'] = searchParams.orderBy;
+          if (searchParams.where) {params['oslc.where'] = searchParams.where;}
+          if (searchParams.orderBy) {params['oslc.orderBy'] = searchParams.orderBy;}
 
           return await this.client.get(API_ENDPOINTS.ENDPOINTS_CONFIG, params);
         }
@@ -356,8 +356,8 @@ export class AdminOperations {
             'oslc.pageSize': searchParams.pageSize || DEFAULT_PAGE_SIZE,
             'lean': 1,
           };
-          if (searchParams.where) params['oslc.where'] = searchParams.where;
-          if (searchParams.orderBy) params['oslc.orderBy'] = searchParams.orderBy;
+          if (searchParams.where) {params['oslc.where'] = searchParams.where;}
+          if (searchParams.orderBy) {params['oslc.orderBy'] = searchParams.orderBy;}
 
           return await this.client.get(API_ENDPOINTS.ACTIONS, params);
         }

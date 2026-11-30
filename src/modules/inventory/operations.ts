@@ -665,13 +665,13 @@ export class InventoryOperations {
       const validated = updateReorderPointSchema.parse(data);
 
       // Extract validated fields for cleaner access
-      const itemnum = validated['itemnum'] as string;
-      const location = validated['location'] as string;
-      const siteid = validated['siteid'] as string;
-      const reorder = validated['reorder'] as number | undefined;
-      const minlevel = validated['minlevel'] as number | undefined;
-      const maxlevel = validated['maxlevel'] as number | undefined;
-      const orderqty = validated['orderqty'] as number | undefined;
+      const itemnum = validated['itemnum'];
+      const location = validated['location'];
+      const siteid = validated['siteid'];
+      const reorder = validated['reorder'];
+      const minlevel = validated['minlevel'];
+      const maxlevel = validated['maxlevel'];
+      const orderqty = validated['orderqty'];
 
       // First, find the inventory balance record to get its href
       const params: OSLCQueryParams = {
@@ -702,10 +702,10 @@ export class InventoryOperations {
 
       // Build patch data with only provided fields
       const patchData: Record<string, number> = {};
-      if (reorder !== undefined) patchData['reorder'] = reorder;
-      if (minlevel !== undefined) patchData['minlevel'] = minlevel;
-      if (maxlevel !== undefined) patchData['maxlevel'] = maxlevel;
-      if (orderqty !== undefined) patchData['orderqty'] = orderqty;
+      if (reorder !== undefined) {patchData['reorder'] = reorder;}
+      if (minlevel !== undefined) {patchData['minlevel'] = minlevel;}
+      if (maxlevel !== undefined) {patchData['maxlevel'] = maxlevel;}
+      if (orderqty !== undefined) {patchData['orderqty'] = orderqty;}
 
       // Use the href from the looked-up record, or fall back to the endpoint with query
       const inventoryRecord = lookupResponse.data[0]!;

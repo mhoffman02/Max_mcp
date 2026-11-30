@@ -590,7 +590,7 @@ export function createServiceRequestTools(operations: ServiceRequestOperations) 
         logger.info('Executing maximo_add_sr_worklog', { ticketid: args.ticketid, siteid: args.siteid });
         const validated = srWorkLogSchema.parse(args);
         const { ticketid, siteid, ...worklogData } = validated;
-        const response = await operations.addWorkLog(ticketid, siteid, worklogData as any);
+        const response = await operations.addWorkLog(ticketid, siteid, worklogData);
         return response;
       },
     },
@@ -627,7 +627,7 @@ export function createServiceRequestTools(operations: ServiceRequestOperations) 
         logger.info('Executing maximo_assign_sr', { ticketid: args.ticketid, siteid: args.siteid });
         const validated = srAssignSchema.parse(args);
         const { ticketid, siteid, ...assignData } = validated;
-        const response = await operations.assign(ticketid, siteid, assignData as any);
+        const response = await operations.assign(ticketid, siteid, assignData);
         return response;
       },
     },
@@ -670,7 +670,7 @@ export function createServiceRequestTools(operations: ServiceRequestOperations) 
         logger.info('Executing maximo_escalate_sr', { ticketid: args.ticketid, siteid: args.siteid });
         const validated = srEscalateSchema.parse(args);
         const { ticketid, siteid, ...escalateData } = validated;
-        const response = await operations.escalate(ticketid, siteid, escalateData as any);
+        const response = await operations.escalate(ticketid, siteid, escalateData);
         return response;
       },
     },
@@ -734,7 +734,7 @@ export function createServiceRequestTools(operations: ServiceRequestOperations) 
         logger.info('Executing maximo_add_sr_solution', { ticketid: args.ticketid, siteid: args.siteid });
         const validated = srSolutionSchema.parse(args);
         const { ticketid, siteid, ...solutionData } = validated;
-        const response = await operations.addSolution(ticketid, siteid, solutionData as any);
+        const response = await operations.addSolution(ticketid, siteid, solutionData);
         return response;
       },
     },

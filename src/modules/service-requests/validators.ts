@@ -431,6 +431,6 @@ export function validateEmail(email: string): boolean {
  */
 export function validatePhone(phone: string): boolean {
   // Basic validation: allow digits, spaces, hyphens, parentheses, and plus sign
-  const phoneRegex = /^[\d\s\-\(\)\+]+$/;
+  const phoneRegex = /^[\d\s\-()+]+$/;
   return phone.length <= 20 && phoneRegex.test(phone);
 }

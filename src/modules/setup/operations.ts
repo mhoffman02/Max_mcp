@@ -79,7 +79,7 @@ export class SetupOperations {
         return {
           ...response,
           data: (response.data as any).member[0],
-        } as ApiResponse<Domain>;
+        };
       }
 
       return {
@@ -114,8 +114,8 @@ export class SetupOperations {
       if (validated.where) {
         conditions.push(validated.where);
       } else {
-        if (validated.domainid) conditions.push(`domainid="${validated.domainid}"`);
-        if (validated.domaintype) conditions.push(`domaintype="${validated.domaintype}"`);
+        if (validated.domainid) {conditions.push(`domainid="${validated.domainid}"`);}
+        if (validated.domaintype) {conditions.push(`domaintype="${validated.domaintype}"`);}
       }
 
       if (conditions.length > 0) {
@@ -202,8 +202,8 @@ export class SetupOperations {
             'oslc.pageSize': searchParams.pageSize || DEFAULT_PAGE_SIZE,
             'lean': 1,
           };
-          if (searchParams.where) params['oslc.where'] = searchParams.where;
-          if (searchParams.orderBy) params['oslc.orderBy'] = searchParams.orderBy;
+          if (searchParams.where) {params['oslc.where'] = searchParams.where;}
+          if (searchParams.orderBy) {params['oslc.orderBy'] = searchParams.orderBy;}
           return await this.client.get(API_ENDPOINTS.ALN_DOMAINS, params);
         }
         case 'create': {
@@ -245,8 +245,8 @@ export class SetupOperations {
             'oslc.pageSize': searchParams.pageSize || DEFAULT_PAGE_SIZE,
             'lean': 1,
           };
-          if (searchParams.where) params['oslc.where'] = searchParams.where;
-          if (searchParams.orderBy) params['oslc.orderBy'] = searchParams.orderBy;
+          if (searchParams.where) {params['oslc.where'] = searchParams.where;}
+          if (searchParams.orderBy) {params['oslc.orderBy'] = searchParams.orderBy;}
           return await this.client.get(API_ENDPOINTS.TABLE_DOMAINS, params);
         }
         case 'create': {
@@ -288,8 +288,8 @@ export class SetupOperations {
             'oslc.pageSize': searchParams.pageSize || DEFAULT_PAGE_SIZE,
             'lean': 1,
           };
-          if (searchParams.where) params['oslc.where'] = searchParams.where;
-          if (searchParams.orderBy) params['oslc.orderBy'] = searchParams.orderBy;
+          if (searchParams.where) {params['oslc.where'] = searchParams.where;}
+          if (searchParams.orderBy) {params['oslc.orderBy'] = searchParams.orderBy;}
           return await this.client.get(API_ENDPOINTS.SYNONYM_DOMAINS, params);
         }
         case 'create': {
@@ -331,8 +331,8 @@ export class SetupOperations {
             'oslc.pageSize': searchParams.pageSize || DEFAULT_PAGE_SIZE,
             'lean': 1,
           };
-          if (searchParams.where) params['oslc.where'] = searchParams.where;
-          if (searchParams.orderBy) params['oslc.orderBy'] = searchParams.orderBy;
+          if (searchParams.where) {params['oslc.where'] = searchParams.where;}
+          if (searchParams.orderBy) {params['oslc.orderBy'] = searchParams.orderBy;}
           return await this.client.get(API_ENDPOINTS.DOC_TYPES, params);
         }
         case 'create': {

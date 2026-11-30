@@ -257,7 +257,7 @@ export class ErrorHandler {
 
     // Handle specific error types
     if (status === 429) {
-      const retryAfter = this.extractRetryAfter(error.response.headers as Record<string, unknown>);
+      const retryAfter = this.extractRetryAfter(error.response.headers);
       return new RateLimitError(message, retryAfter, context.requestId, {
         status,
         data: error.response.data as Record<string, unknown>,
